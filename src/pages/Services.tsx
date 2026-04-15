@@ -1,74 +1,72 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import AnimatedSection from "@/components/AnimatedSection";
-import { ArrowRight, Search, TrendingUp, Layout, ShoppingBag, Rocket } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const services = [
   {
-    icon: Search,
-    title: "Store Audit & Optimization",
-    desc: "A comprehensive analysis of your Shopify store's performance, UX, and conversion funnel. We identify exactly what's holding your store back and provide a prioritized action plan.",
-    outcomes: ["Detailed performance report", "UX & conversion audit", "Prioritized roadmap"],
+    num: "01",
+    title: "Web Design",
+    desc: "Pixel-perfect, conversion-focused design that communicates your brand's value and drives user action. We create interfaces that are both beautiful and functional.",
+    outcomes: ["UI/UX Design", "Design Systems", "Responsive Design", "Prototyping"],
   },
   {
-    icon: TrendingUp,
+    num: "02",
+    title: "Web Development",
+    desc: "High-performance websites and web applications built with modern tech stacks. Clean code, fast load times, and seamless user experiences.",
+    outcomes: ["Custom Development", "CMS Integration", "E-Commerce", "API Development"],
+  },
+  {
+    num: "03",
     title: "Conversion Rate Optimization",
-    desc: "Systematic testing and optimization of your store's key touchpoints — from landing pages to checkout — to maximize the percentage of visitors who buy.",
-    outcomes: ["A/B testing strategy", "Checkout optimization", "Revenue per visitor increase"],
+    desc: "Data-driven strategies to maximize the percentage of visitors who take action. A/B testing, analytics, and continuous iteration for measurable growth.",
+    outcomes: ["A/B Testing", "Analytics Setup", "Funnel Optimization", "Landing Pages"],
   },
   {
-    icon: Layout,
-    title: "Product Page & Funnel Improvements",
-    desc: "High-impact redesigns of your product pages, collection pages, and sales funnels built around proven conversion principles.",
-    outcomes: ["Optimized product pages", "Sales funnel design", "Higher add-to-cart rates"],
+    num: "04",
+    title: "Branding",
+    desc: "Strategic brand development that positions you for growth. From brand strategy to visual identity, we create brands that resonate and differentiate.",
+    outcomes: ["Brand Strategy", "Visual Identity", "Brand Guidelines", "Messaging"],
   },
   {
-    icon: ShoppingBag,
-    title: "Shopify Store Setup / Redesign",
-    desc: "Whether you're starting fresh or need a complete overhaul, we build fast, beautiful Shopify stores designed to convert from day one.",
-    outcomes: ["Custom theme development", "Mobile-first design", "Performance optimization"],
-  },
-  {
-    icon: Rocket,
-    title: "Growth Strategy & Scaling",
-    desc: "A holistic growth plan combining paid acquisition, email marketing, retention strategies, and operational systems to scale your revenue predictably.",
-    outcomes: ["Growth roadmap", "Channel strategy", "Retention systems"],
+    num: "05",
+    title: "Growth Strategy",
+    desc: "Holistic growth planning that combines digital marketing, content strategy, and performance optimization to scale your business predictably.",
+    outcomes: ["Growth Roadmap", "Content Strategy", "SEO", "Paid Acquisition"],
   },
 ];
 
 const Services = () => (
   <>
     <section className="bg-hero pt-32 pb-20 md:pt-44 md:pb-28">
-      <div className="container text-center">
+      <div className="container">
         <AnimatedSection>
-          <p className="text-sm font-semibold text-primary uppercase tracking-widest">Our Services</p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-hero-foreground mt-4 max-w-3xl mx-auto">
-            Everything to <span className="text-gradient">Grow & Scale</span> Your Store
+          <p className="text-sm font-medium text-hero-muted uppercase tracking-[0.2em] mb-6">Services</p>
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-hero-foreground tracking-tight max-w-4xl leading-[0.95]">
+            Everything you need to grow
           </h1>
-          <p className="mt-6 text-lg text-hero-muted max-w-2xl mx-auto">
-            From audit to scaling — we offer end-to-end Shopify growth services designed to maximize your revenue.
+          <p className="mt-6 text-lg text-hero-muted max-w-2xl">
+            End-to-end services designed to build, optimize, and scale your digital presence.
           </p>
         </AnimatedSection>
       </div>
     </section>
 
-    <section className="py-20 md:py-28">
-      <div className="container max-w-4xl">
-        <div className="flex flex-col gap-10">
+    <section className="py-24 md:py-32">
+      <div className="container max-w-5xl">
+        <div className="space-y-0 border-t border-border">
           {services.map((s, i) => (
             <AnimatedSection key={i} delay={0.05 * i}>
-              <div className="bg-card border border-border rounded-xl p-8 md:p-10 hover:shadow-card transition-shadow">
-                <div className="flex flex-col md:flex-row md:items-start gap-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                    <s.icon size={24} className="text-primary" />
-                  </div>
+              <div className="py-12 md:py-16 border-b border-border group">
+                <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-16">
+                  <span className="text-sm font-medium text-muted-foreground shrink-0 md:w-16">{s.num}</span>
                   <div className="flex-1">
-                    <h3 className="font-display text-xl font-bold text-foreground">{s.title}</h3>
-                    <p className="mt-3 text-muted-foreground leading-relaxed">{s.desc}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight group-hover:translate-x-2 transition-transform duration-500">{s.title}</h3>
+                    <p className="mt-4 text-muted-foreground leading-relaxed max-w-2xl">{s.desc}</p>
+                    <div className="mt-6 flex flex-wrap gap-2">
                       {s.outcomes.map((o, j) => (
-                        <span key={j} className="inline-flex items-center gap-1.5 bg-primary/5 text-primary text-xs font-medium rounded-full px-3 py-1.5 border border-primary/10">
-                          ✓ {o}
+                        <span key={j} className="text-xs font-medium text-muted-foreground bg-muted rounded-full px-3 py-1.5">
+                          {o}
                         </span>
                       ))}
                     </div>
@@ -81,13 +79,17 @@ const Services = () => (
       </div>
     </section>
 
-    <section className="py-20 md:py-28 bg-hero text-center">
+    <section className="py-24 md:py-32 bg-hero text-center">
       <div className="container">
         <AnimatedSection>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-hero-foreground">Not Sure What You Need?</h2>
-          <p className="mt-4 text-lg text-hero-muted max-w-xl mx-auto">Start with a free store review and we'll recommend the best path forward.</p>
-          <Button variant="hero" size="lg" className="mt-8 text-base px-10 py-6" asChild>
-            <Link to="/contact">Get Free Store Review <ArrowRight className="ml-1" size={18} /></Link>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-hero-foreground tracking-tight">
+            Not sure what you need?
+          </h2>
+          <p className="mt-6 text-lg text-hero-muted max-w-xl mx-auto">
+            Let's talk about your goals and we'll recommend the right approach.
+          </p>
+          <Button variant="hero" size="lg" className="mt-10" asChild>
+            <Link to="/contact">Get Started <ArrowRight className="ml-1" size={18} /></Link>
           </Button>
         </AnimatedSection>
       </div>

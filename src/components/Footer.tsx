@@ -1,37 +1,46 @@
 import { Link } from "react-router-dom";
 
 const Footer = () => (
-  <footer className="bg-hero border-t border-hero-foreground/10">
-    <div className="container py-12 md:py-16">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div>
-          <Link to="/" className="font-display text-xl font-bold text-hero-foreground">
-            AH<span className="text-gradient">Launchers</span>
+  <footer className="bg-hero border-t border-hero-foreground/5">
+    <div className="container py-16 md:py-20">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div className="md:col-span-2">
+          <Link to="/" className="font-display text-2xl font-bold text-hero-foreground">
+            AHLaunchers
           </Link>
-          <p className="mt-3 text-sm text-hero-muted max-w-xs">
-            Helping Shopify store owners increase conversions and scale sustainably.
+          <p className="mt-4 text-sm text-hero-muted max-w-sm leading-relaxed">
+            We build high-converting websites that scale brands. Strategy-first design, development, and growth for modern businesses.
           </p>
         </div>
         <div>
-          <h4 className="font-display font-semibold text-hero-foreground mb-4">Quick Links</h4>
-          <div className="flex flex-col gap-2">
-            {[{ to: "/", label: "Home" }, { to: "/about", label: "About" }, { to: "/services", label: "Services" }, { to: "/contact", label: "Contact" }].map((l) => (
-              <Link key={l.to} to={l.to} className="text-sm text-hero-muted hover:text-hero-foreground transition-colors">
+          <h4 className="font-display font-semibold text-hero-foreground mb-4 text-sm uppercase tracking-wider">Pages</h4>
+          <div className="flex flex-col gap-3">
+            {[
+              { to: "/", label: "Home" },
+              { to: "/services", label: "Services" },
+              { to: "/work", label: "Work" },
+              { to: "/about", label: "About" },
+              { to: "/contact", label: "Contact" },
+            ].map((l) => (
+              <Link key={l.to} to={l.to} className="text-sm text-hero-muted hover:text-hero-foreground transition-colors duration-300">
                 {l.label}
               </Link>
             ))}
           </div>
         </div>
         <div>
-          <h4 className="font-display font-semibold text-hero-foreground mb-4">Get In Touch</h4>
-          <p className="text-sm text-hero-muted">Ready to grow your Shopify store?</p>
-          <Link to="/contact" className="text-sm text-primary hover:underline mt-2 inline-block">
-            Request a Free Store Review →
-          </Link>
+          <h4 className="font-display font-semibold text-hero-foreground mb-4 text-sm uppercase tracking-wider">Connect</h4>
+          <div className="flex flex-col gap-3">
+            <Link to="/contact" className="text-sm text-hero-muted hover:text-hero-foreground transition-colors duration-300">
+              Start a Project
+            </Link>
+            <span className="text-sm text-hero-muted">hello@ahlaunchers.com</span>
+          </div>
         </div>
       </div>
-      <div className="mt-12 pt-8 border-t border-hero-foreground/10 text-center text-sm text-hero-muted">
-        © {new Date().getFullYear()} AHLaunchers. All rights reserved.
+      <div className="mt-16 pt-8 border-t border-hero-foreground/5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="text-sm text-hero-muted">© {new Date().getFullYear()} AHLaunchers. All rights reserved.</p>
+        <p className="text-sm text-hero-muted">Crafted with precision.</p>
       </div>
     </div>
   </footer>

@@ -34,7 +34,7 @@ const Footer = () => (
             <Link to="/contact" className="text-sm text-hero-muted hover:text-hero-foreground transition-colors duration-300">
               Start a Project
             </Link>
-            <span className="text-sm text-hero-muted">hello@ahlaunchers.com</span>
+            <span className="text-sm text-hero-muted">workwithus.ahlaunchers@gmail.com</span>
           </div>
         </div>
       </div>

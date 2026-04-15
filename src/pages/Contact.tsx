@@ -158,7 +158,7 @@ const Contact = () => {
 
                   <div className="border-t border-border pt-10">
                     <h3 className="font-display text-lg font-bold mb-2">Email us directly</h3>
-                    <p className="text-sm text-muted-foreground">hello@ahlaunchers.com</p>
+                    <p className="text-sm text-muted-foreground">workwithus.ahlaunchers@gmail.com</p>
                   </div>
                 </div>
               </AnimatedSection>

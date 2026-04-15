@@ -5,8 +5,9 @@ import { Menu, X } from "lucide-react";
 
 const links = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
+  { to: "/work", label: "Work" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -15,27 +16,27 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-hero/95 backdrop-blur-md border-b border-hero-foreground/10">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-hero/95 backdrop-blur-md border-b border-hero-foreground/5">
       <div className="container flex items-center justify-between h-16 md:h-20">
         <Link to="/" className="font-display text-xl md:text-2xl font-bold text-hero-foreground tracking-tight">
-          AH<span className="text-gradient">Launchers</span>
+          AHLaunchers
         </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-10">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className={`text-sm font-medium transition-colors ${
-                location.pathname === l.to ? "text-primary" : "text-hero-muted hover:text-hero-foreground"
+              className={`text-sm font-medium transition-colors duration-300 ${
+                location.pathname === l.to ? "text-hero-foreground" : "text-hero-muted hover:text-hero-foreground"
               }`}
             >
               {l.label}
             </Link>
           ))}
-          <Button variant="hero" size="lg" asChild>
-            <Link to="/contact">Get Free Store Review</Link>
+          <Button variant="hero" size="default" asChild>
+            <Link to="/contact">Get Started</Link>
           </Button>
         </div>
 
@@ -47,22 +48,22 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-hero border-t border-hero-foreground/10 pb-6">
+        <div className="md:hidden bg-hero border-t border-hero-foreground/5 pb-6">
           <div className="container flex flex-col gap-4 pt-4">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className={`text-sm font-medium py-2 ${
-                  location.pathname === l.to ? "text-primary" : "text-hero-muted"
+                className={`text-sm font-medium py-2 transition-colors ${
+                  location.pathname === l.to ? "text-hero-foreground" : "text-hero-muted"
                 }`}
               >
                 {l.label}
               </Link>
             ))}
             <Button variant="hero" asChild>
-              <Link to="/contact" onClick={() => setOpen(false)}>Get Free Store Review</Link>
+              <Link to="/contact" onClick={() => setOpen(false)}>Get Started</Link>
             </Button>
           </div>
         </div>

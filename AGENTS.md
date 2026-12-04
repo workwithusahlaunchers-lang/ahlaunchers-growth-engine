@@ -1,0 +1,1 @@
+- Keep portfolio names and destination URLs in `src/data/portfolio.ts` so every portfolio view shares one authoritative list.

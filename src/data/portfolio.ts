@@ -1,0 +1,16 @@
+export const portfolioStores = [
+  { name: "DTLR", url: "https://www.dtlr.com/" },
+  { name: "LNA Clothing", url: "https://www.lnaclothing.com/" },
+  { name: "Allgood Outdoors", url: "https://allgoodoutdoors.myshopify.com/" },
+  { name: "Bulletproof", url: "https://www.bulletproof.com/" },
+  { name: "James Allen", url: "https://www.jamesallen.com/" },
+  { name: "Beddys", url: "https://beddys.com/" },
+  { name: "Monbebe Couture", url: "https://monbebecouture.com/" },
+  { name: "Hyperlite", url: "https://www.hyperlite.com/" },
+  { name: "Performance Corvettes", url: "https://performancecorvettes.com/" },
+  { name: "DesignSkinz", url: "https://designskinz.com/" },
+  { name: "Hope Foods", url: "https://hopefoods.com/" },
+  { name: "Cilek Kids Room", url: "https://www.cilekkidsroom.com/" },
+  { name: "Linea di Liara", url: "https://lineadiliara.com/" },
+  { name: "Amuze", url: "https://amuze.myshopify.com/" },
+] as const;

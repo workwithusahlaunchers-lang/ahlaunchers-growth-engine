@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import AnimatedSection from "@/components/AnimatedSection";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { portfolioStores } from "@/data/portfolio";
 
 const logos = ["Stripe", "Shopify", "Webflow", "Notion", "Figma", "Vercel"];
 
@@ -10,13 +11,6 @@ const services = [
   { num: "02", title: "Web Development", desc: "High-performance websites built with modern tech stacks. Fast, scalable, and conversion-optimized." },
   { num: "03", title: "CRO", desc: "Data-driven optimization that turns more visitors into customers. A/B testing, analytics, and continuous improvement." },
   { num: "04", title: "Branding", desc: "Strategic brand identities that differentiate and resonate. From positioning to visual systems." },
-];
-
-const caseStudies = [
-  { title: "Lumière Fashion", category: "E-Commerce Redesign", result: "+180% Conversion Rate", desc: "Complete brand overhaul and storefront redesign that tripled online revenue in 4 months.", image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop" },
-  { title: "Novatech SaaS", category: "Web Design & Development", result: "+240% Lead Generation", desc: "A conversion-focused marketing site that positioned Novatech as the category leader.", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop" },
-  { title: "Verde Organics", category: "Branding & CRO", result: "$2.4M Revenue Growth", desc: "End-to-end brand strategy and conversion optimization for a DTC wellness brand.", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop" },
-  { title: "Atlas Fitness", category: "Full-Stack Build", result: "+320% Online Sales", desc: "Digital transformation from brick-and-mortar to a thriving e-commerce ecosystem.", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop" },
 ];
 
 const steps = [
@@ -123,36 +117,33 @@ const Index = () => (
             <div>
               <p className="text-sm font-medium text-hero-muted uppercase tracking-[0.2em] mb-4">Selected Work</p>
               <h2 className="font-display text-4xl md:text-5xl font-bold text-hero-foreground tracking-tight">
-                Results that speak
+                Storefronts we’ve worked on
               </h2>
             </div>
             <Button variant="hero-outline" size="lg" asChild>
-              <Link to="/work">View All <ArrowUpRight size={16} /></Link>
+              <Link to="/work">View Portfolio <ArrowUpRight size={16} /></Link>
             </Button>
           </div>
         </AnimatedSection>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {caseStudies.map((cs, i) => (
-            <AnimatedSection key={i} delay={i * 0.1}>
-              <Link to="/work" className="group block">
-                <div className="relative overflow-hidden rounded-lg aspect-[4/3]">
-                  <img
-                    src={cs.image}
-                    alt={cs.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                    <span className="text-xs font-medium text-white/60 uppercase tracking-wider">{cs.category}</span>
-                    <h3 className="font-display text-xl md:text-2xl font-bold text-white mt-2">{cs.title}</h3>
-                    <p className="text-sm text-white/70 mt-2 max-w-sm">{cs.desc}</p>
-                    <span className="inline-block mt-4 text-sm font-semibold text-white border-b border-white/30 pb-0.5">
-                      {cs.result}
-                    </span>
-                  </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {portfolioStores.slice(0, 4).map((store, i) => (
+            <AnimatedSection key={store.name} delay={i * 0.08}>
+              <a
+                href={store.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${store.name}`}
+                className="group flex min-h-44 flex-col justify-between border border-hero-foreground/20 p-6 md:p-8 transition-colors duration-300 hover:bg-hero-foreground/10"
+              >
+                <div className="flex items-start justify-between">
+                  <span className="text-xs font-medium text-hero-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <ArrowUpRight size={18} className="text-hero-muted transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-hero-foreground" />
                 </div>
-              </Link>
+                <div>
+                  <h3 className="font-display text-2xl md:text-3xl font-bold text-hero-foreground">{store.name}</h3>
+                  <p className="mt-2 text-sm text-hero-muted">{new URL(store.url).hostname.replace(/^www\./, "")}</p>
+                </div>
+              </a>
             </AnimatedSection>
           ))}
         </div>

@@ -1,1 +1,2 @@
 - Keep portfolio names and destination URLs in `src/data/portfolio.ts` so every portfolio view shares one authoritative list.
+- Store user-provided media in the asset CDN and import its `.asset.json` pointer so binary files stay out of source control.

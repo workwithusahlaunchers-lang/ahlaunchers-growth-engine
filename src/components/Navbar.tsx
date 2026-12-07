@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import logoAsset from "@/assets/ahlaunchers-logo.png.asset.json";
+import logoAsset from "@/assets/ahlaunchers-growth-orbit-logo.png.asset.json";
 
 const links = [
   { to: "/", label: "Home" },
@@ -19,9 +19,8 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-hero/95 backdrop-blur-md border-b border-hero-foreground/5">
       <div className="container flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className="inline-flex items-center gap-3 font-display text-xl md:text-2xl font-bold text-hero-foreground tracking-tight">
-          <img src={logoAsset.url} alt="" className="h-10 w-10 shrink-0 rounded-sm object-cover" />
-          <span>AHLaunchers</span>
+        <Link to="/" aria-label="AHLaunchers home" className="inline-flex shrink-0 items-center rounded-sm bg-background px-2.5 py-1.5">
+          <img src={logoAsset.url} alt="" className="h-9 w-auto max-w-48 object-contain" />
         </Link>
 
         {/* Desktop */}

@@ -1,0 +1,1 @@
+- [ ] Replace the header/footer logo and favicon with the latest Growth Orbit logo upload; verify and commit.

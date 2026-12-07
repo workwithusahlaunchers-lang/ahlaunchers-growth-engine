@@ -1,14 +1,13 @@
 import { Link } from "react-router-dom";
-import logoAsset from "@/assets/ahlaunchers-logo.png.asset.json";
+import logoAsset from "@/assets/ahlaunchers-growth-orbit-logo.png.asset.json";
 
 const Footer = () => (
   <footer className="bg-hero border-t border-hero-foreground/5">
     <div className="container py-16 md:py-20">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="md:col-span-2">
-          <Link to="/" className="inline-flex items-center gap-3 font-display text-2xl font-bold text-hero-foreground">
-            <img src={logoAsset.url} alt="" className="h-12 w-12 shrink-0 rounded-sm object-cover" />
-            <span>AHLaunchers</span>
+          <Link to="/" aria-label="AHLaunchers home" className="inline-flex rounded-sm bg-background px-3 py-2">
+            <img src={logoAsset.url} alt="" className="h-14 w-auto max-w-full object-contain" />
           </Link>
           <p className="mt-4 text-sm text-hero-muted max-w-sm leading-relaxed">
             We build high-converting websites that scale brands. Strategy-first design, development, and growth for modern businesses.

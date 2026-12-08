@@ -1,1 +1,8 @@
-- [ ] Replace the header/footer logo and favicon with the latest Growth Orbit logo upload; verify and commit.
+- [ ] Replace the previous red theme with the exact emerald-and-white brand tokens; retain the current approved logo.
+- [ ] Update navigation and homepage to the Ahlaunchers brand and feature only Hiut Denim.
+- [ ] Build the 25-site portfolio page and source genuine homepage screenshots; report inaccessible captures.
+- [ ] Add verified service, industry, process, package, and resource pages without invented claims.
+- [ ] Implement lead capture and storage, after confirming the required profile-data decision for authentication.
+- [ ] Add genuine analysis/calculator/AI workflows only where real integrations are configured; mark unavailable integrations clearly.
+- [ ] Build secure client/admin areas only after backend availability and profile/auth requirements are resolved.
+- [ ] Test routes, form behavior, mobile layouts, branding, and existing functionality; commit the completed work.

@@ -17,7 +17,7 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-hero/95 backdrop-blur-md border-b border-hero-foreground/5">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
       <div className="container flex items-center justify-between h-16 md:h-20">
         <Link to="/" aria-label="AHLaunchers home" className="inline-flex shrink-0 items-center rounded-sm bg-background px-2.5 py-1.5">
           <img src={logoAsset.url} alt="" className="h-9 w-auto max-w-48 object-contain" />
@@ -30,7 +30,7 @@ const Navbar = () => {
               key={l.to}
               to={l.to}
               className={`text-sm font-medium transition-colors duration-300 ${
-                location.pathname === l.to ? "text-hero-foreground" : "text-hero-muted hover:text-hero-foreground"
+                location.pathname === l.to ? "text-primary" : "text-muted-foreground hover:text-primary"
               }`}
             >
               {l.label}
@@ -42,14 +42,14 @@ const Navbar = () => {
         </div>
 
         {/* Mobile toggle */}
-        <button className="md:hidden text-hero-foreground" onClick={() => setOpen(!open)}>
+        <button className="md:hidden text-foreground" aria-label={open ? "Close navigation menu" : "Open navigation menu"} onClick={() => setOpen(!open)}>
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-hero border-t border-hero-foreground/5 pb-6">
+        <div className="md:hidden bg-background border-t border-border pb-6">
           <div className="container flex flex-col gap-4 pt-4">
             {links.map((l) => (
               <Link
@@ -57,7 +57,7 @@ const Navbar = () => {
                 to={l.to}
                 onClick={() => setOpen(false)}
                 className={`text-sm font-medium py-2 transition-colors ${
-                  location.pathname === l.to ? "text-hero-foreground" : "text-hero-muted"
+                  location.pathname === l.to ? "text-primary" : "text-muted-foreground"
                 }`}
               >
                 {l.label}

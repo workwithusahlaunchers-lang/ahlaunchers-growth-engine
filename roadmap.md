@@ -6,3 +6,4 @@
 - [ ] Add genuine analysis/calculator/AI workflows only where real integrations are configured; mark unavailable integrations clearly.
 - [ ] Build secure client/admin areas only after backend availability and profile/auth requirements are resolved.
 - [ ] Test routes, form behavior, mobile layouts, branding, and existing functionality; commit the completed work.
+- [ ] Review Sales Hubs as a design reference, align Ahlaunchers' layout and visual direction while retaining original brand content, and verify the existing logo is used as the favicon.
